@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #04060a;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  /* Custom obsidian scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060911;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(155deg, rgba(18, 26, 42, 0.78), rgba(8, 12, 20, 0.9));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(203, 213, 225, 0.12);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-card {
+    background: linear-gradient(160deg, rgba(16, 23, 38, 0.75) 0%, rgba(9, 13, 22, 0.92) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(0, 212, 255, 0.38);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 212, 255, 0.08);
+  }
+
+  .metallic-text {
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 42%, #94a3b8 65%, #f8fafc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #fde68a 0%, #d4af37 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-obsidian-950 transition-all duration-200;
+    background: linear-gradient(135deg, #00d4ff 0%, #38bdf8 55%, #7dd3fc 100%);
+    box-shadow: 0 6px 22px rgba(0, 212, 255, 0.28);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(0, 212, 255, 0.42);
+  }
+  .btn-primary:active {
+    transform: translateY(0px);
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-obsidian-950 transition-all duration-200;
+    background: linear-gradient(135deg, #fde68a 0%, #d4af37 55%, #f59e0b 100%);
+    box-shadow: 0 6px 22px rgba(212, 175, 55, 0.28);
+  }
+  .btn-gold:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(212, 175, 55, 0.42);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-medium text-silver-100 border border-silver-400/20 bg-obsidian-800/70 hover:bg-obsidian-700/80 hover:border-electric-400/40 transition-all duration-200;
+  }
+
+  .input-dark {
+    @apply w-full rounded-xl border border-silver-400/15 bg-obsidian-900/85 px-4 py-2.5 text-sm text-silver-100 placeholder-silver-500 focus:border-electric-400/60 focus:outline-none focus:ring-1 focus:ring-electric-400/40 transition-colors;
+  }
+}
+
+/* Perspective helpers for 3D memory cards & category cards */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
